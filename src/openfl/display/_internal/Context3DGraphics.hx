@@ -646,12 +646,7 @@ class Context3DGraphics
 								var hasIndices = (indices != null);
 								var length = hasIndices ? indices.length : Math.floor(rects.length / 4);
 
-								// 自定义 Shader 的顶点坐标需要保留相机的亚像素平移。
-								// AUTO 会在最终缩放接近 1 时把平移取整，造成地图纹理和镜头移动跳动。
-								var pixelSnapping = shaderBuffer != null && !maskRender
-									? openfl.display.PixelSnapping.NEVER
-									: openfl.display.PixelSnapping.AUTO;
-								var uMatrix = renderer.__getMatrix(graphics.__owner.__renderTransform, pixelSnapping);
+								var uMatrix = renderer.__getMatrix(graphics.__owner.__renderTransform, AUTO);
 								var shader;
 
 								if (shaderBuffer != null && !maskRender)
@@ -780,12 +775,7 @@ class Context3DGraphics
 							var vertexBuffer = hasUVTData ? graphics.__vertexBufferUVT : graphics.__vertexBuffer;
 							var bufferPosition = hasUVTData ? vertexBufferPositionUVT : vertexBufferPosition;
 
-							// 自定义 Shader 的顶点坐标需要保留相机的亚像素平移。
-							// AUTO 会在最终缩放接近 1 时把平移取整，造成地图纹理和镜头移动跳动。
-							var pixelSnapping = shaderBuffer != null && !maskRender
-								? openfl.display.PixelSnapping.NEVER
-								: openfl.display.PixelSnapping.AUTO;
-							var uMatrix = renderer.__getMatrix(graphics.__owner.__renderTransform, pixelSnapping);
+							var uMatrix = renderer.__getMatrix(graphics.__owner.__renderTransform, AUTO);
 							var shader;
 
 							if (shaderBuffer != null && !maskRender)
